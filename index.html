@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#080810" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <title>StudyDeck</title>
+  <title>WebDeck</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -405,7 +405,7 @@ function ExportModal({ json, onClose }) {
     else if (tRef.current) { tRef.current.select(); document.execCommand('copy'); mark(); }
   }
   function doDownload() {
-    try { const a=document.createElement('a'); a.href='data:application/json;charset=utf-8,'+encodeURIComponent(json); a.download='studydeck_backup_'+new Date().toISOString().slice(0,10)+'.json'; document.body.appendChild(a); a.click(); document.body.removeChild(a); } catch(x){}
+    try { const a=document.createElement('a'); a.href='data:application/json;charset=utf-8,'+encodeURIComponent(json); a.download='webdeck_backup_'+new Date().toISOString().slice(0,10)+'.json'; document.body.appendChild(a); a.click(); document.body.removeChild(a); } catch(x){}
   }
   return e('div', {className:'overlay', onClick:onClose},
     e('div', {className:'sheet', style:{maxWidth:460}, onClick:ev=>ev.stopPropagation()},
@@ -656,7 +656,7 @@ function App() {
         };
         setData(migrated); setView('home'); setColId(null);
         showToast('✓ Backup imported!');
-      } catch(x) { setModal({type:'alert', msg:'Could not read file. Make sure it is a valid StudyDeck backup.'}); }
+      } catch(x) { setModal({type:'alert', msg:'Could not read file. Make sure it is a valid WebDeck backup.'}); }
     };
     reader.readAsText(file); ev.target.value = '';
   };
@@ -712,7 +712,7 @@ function App() {
       view==='home'
         ? e('div', {style:{display:'flex',alignItems:'center',justifyContent:'space-between'}},
             e('div', null,
-              e('h1', {style:{fontSize:28,fontWeight:800,color:'#f0f0fc',letterSpacing:'-0.7px'}}, 'StudyDeck'),
+              e('h1', {style:{fontSize:28,fontWeight:800,color:'#f0f0fc',letterSpacing:'-0.7px'}}, 'WebDeck'),
               e('p',  {style:{fontSize:13,color:'#333350',marginTop:4}},
                 cols.length===0 ? 'Your study hub'
                   : `${cols.length} collection${cols.length!==1?'s':''} · ${cols.reduce((a,c)=>a+c.sites.length,0)} sites`
